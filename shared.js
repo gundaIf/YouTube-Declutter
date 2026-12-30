@@ -45,6 +45,9 @@
     { g: "hide", key: "hideBell", t: "bool", def: false, mode: true, label: "Notification bell" },
     { g: "hide", key: "hideGuide", t: "bool", def: false, mode: true, label: "Whole left sidebar" },
 
+    // ---- Thumbnails
+    { g: "thumbs", key: "thumbs", t: "select", def: "replayed", mode: true, label: "Video thumbnails", options: [["replayed", "Most replayed moment"], ["random", "Random frame from the video"], ["original", "Original (leave alone)"]], hint: "Swaps the uploader's picture for a real frame. Most replayed loads a little extra from YouTube per video and falls back to a random frame." },
+
     // ---- Watching
     { g: "watch", key: "shortsUrl", t: "select", def: "rewrite", mode: true, label: "Opening a Shorts link", options: [["rewrite", "Open in the normal player"], ["block", "Send me to landing"], ["allow", "Leave it alone"]] },
     { g: "watch", key: "disableAutoplay", t: "bool", def: true, mode: true, label: "Turn autoplay off" },
@@ -74,6 +77,7 @@
     home: "Home and landing",
     limits: "Limits and timer",
     hide: "Hide",
+    thumbs: "Thumbnails",
     watch: "Watching",
     ambient: "Ambient light",
     filters: "Channel and word filters",

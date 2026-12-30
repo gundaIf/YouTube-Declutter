@@ -10,6 +10,20 @@ A small Chrome extension that removes the casino floor and puts a reason at the 
 
 ---
 
+## New in 2.1: honest thumbnails
+
+The uploader's thumbnail is swapped for a real frame of the video. Pick one under **Options → Thumbnails**, or per mode:
+
+| Choice | What you see |
+|---|---|
+| Most replayed moment (default) | The part people rewatch most. Starts as a random frame, then switches once the moment is found. Videos without a replay graph, often new ones, keep the random frame. |
+| Random frame from the video | One of three stills YouTube captures itself. Always the same one for a given video. |
+| Original | YouTube's normal thumbnails. |
+
+Most replayed frames look softer, because YouTube only offers them at 320×180. Shorts and titles are left alone.
+
+---
+
 ## What 2.0 adds
 
 1. **Session modes.** A mode is a bundle of settings: landing page, timer, video cap, what to hide, what happens when a video ends. Six come built in. Make, copy, reorder and delete your own in the options page.
@@ -49,7 +63,7 @@ Reload after updates: `chrome://extensions` → the refresh icon on the card. Ex
 | Options page | Modes, every setting, filters, usage, backup |
 | Intent card | Pick a mode, optional note, optional one-off tweaks |
 
-Nothing leaves your machine. Settings and usage live in `chrome.storage.local`. The running session lives in `chrome.storage.session` and clears when the browser closes (or after the idle time you set).
+Nothing is sent to anyone but YouTube. For "Most replayed" thumbnails the extension loads each on-screen video's page from YouTube, without your cookies, to find the moment. Settings and usage live in `chrome.storage.local`. The running session lives in `chrome.storage.session` and clears when the browser closes (or after the idle time you set).
 
 ---
 
@@ -61,6 +75,7 @@ shared.js        # settings schema, defaults, mode merging, helpers
 background.js    # redirects, toolbar icon, pause alarm, usage, shortcuts
 content.js       # intent card, limits, gates, filters, watch page
 ambient.js       # live frame glow
+thumbs.js        # real-frame thumbnails
 styles.css       # hide layer
 popup.*          # dashboard
 options.*        # full settings page

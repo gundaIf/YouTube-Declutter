@@ -116,6 +116,16 @@ html.ytdc-on [data-ytdc-hide] {
   display: none !important;
 }
 
+/* Thumbnails: keep the original out of sight until thumbs.js has a real frame for it (or gives up) */
+html.ytdc-on.ytdc-thumbs img[src*="ytimg.com/vi/"]:not([data-ytdc-thumb]),
+html.ytdc-on.ytdc-thumbs img[src*="ytimg.com/vi_webp/"]:not([data-ytdc-thumb]) {
+  opacity: 0 !important;
+}
+html.ytdc-on.ytdc-thumbs img[data-ytdc-thumb="still"],
+html.ytdc-on.ytdc-thumbs img[data-ytdc-thumb="replayed"] {
+  object-fit: cover !important;
+}
+
 /* Ambient light: live frame glow behind the player, spread onto the page */
 #ytdc-glow {
   position: fixed;
